@@ -4,7 +4,7 @@ This repository contains only the public project website. It must never contain 
 
 ## GitHub Pages deployment
 
-Keep the site repository public. A repository administrator must enable the first Pages site once with `gh api --method POST repos/SkyBotsDeveloper/YouTube-ReForge-Website/pages -f build_type=workflow`; the Actions token cannot create that initial site. After that, `.github/workflows/pages.yml` validates the site, packages only the allowlisted public files, and deploys with GitHub Pages actions pinned to immutable commits.
+GitHub Pages is enabled with `build_type=workflow` and HTTPS enforcement. The live site is [https://skybotsdeveloper.github.io/YouTube-ReForge-Website/](https://skybotsdeveloper.github.io/YouTube-ReForge-Website/). On pushes to `main` and manual dispatch, `.github/workflows/pages.yml` validates the site, packages only the allowlisted public files, and deploys with GitHub Pages actions pinned to immutable commits.
 
 The deployed site is public. It contains the candidate's checksum and signing-certificate fingerprint but no APK download. The linked Releases page belongs to the separate private `SkyBotsDeveloper/YouTube-ReForge` repository; only authenticated users with access to that repository can view its private release assets.
 
