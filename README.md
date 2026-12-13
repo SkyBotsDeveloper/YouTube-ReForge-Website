@@ -15,10 +15,11 @@ RC 2 is the latest signed local candidate. It has not been published as a privat
 After physical-device testing, owner approval, and confirmation of the permitted distribution scope, create a draft private release in the private project repository and upload the single final APK there. Example command, to use only after those gates are met:
 
 ```powershell
-gh release create v<approved-version> D:\YouTube-ReForge\output\youtube-reforge.apk `
+$apkPath = Read-Host "Path to the owner-tested APK"
+gh release create v<approved-version> $apkPath `
   --repo SkyBotsDeveloper/YouTube-ReForge --draft `
   --title "YouTube ReForge <approved-version>" `
-  --notes-file D:\YouTube-ReForge\release-notes.md
+  --notes-file .\release-notes.md
 ```
 
 Attach the verified provenance/checksum sidecars as appropriate. Do not copy the APK to this public repository, Pages output, public Releases, or an anonymous storage URL. Publish the draft only after the owner confirms the exact release record. Because this static website is public, GitHub Pages cannot make an individual page or APK link private; the actual asset must stay in the private project Release.
