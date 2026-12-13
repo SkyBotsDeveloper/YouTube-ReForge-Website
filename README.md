@@ -10,9 +10,9 @@ The site is deployed with GitHub Actions and HTTPS. Live URL: [https://skybotsde
 
 The source repository `SkyBotsDeveloper/YouTube-ReForge` is public. RC 2 is a signed local candidate that has not been installed or tested on a physical device. It is not approved for distribution and has no download link. Its SHA-256 and certificate fingerprint are reference values, not release authorization.
 
-The former design incorrectly pointed the updater at Releases in the public source repository. Public GitHub Releases cannot provide private APK assets. The intended delivery repository is `SkyBotsDeveloper/YouTube-ReForge-Private-Releases`; it has not been created or provisioned. `release.json` must continue to report that state and must not contain a guessed release URL.
+The former design incorrectly pointed the updater at Releases in the public source repository. Public GitHub Releases cannot provide private APK assets. GitHub API verification now confirms `SkyBotsDeveloper/YouTube-ReForge-Private-Releases` exists with ID `1494841928` and private visibility. The repository is empty; it has no release or APK asset. `release.json` records the provisioned repository but contains no release URL.
 
-After the owner provisions that repository, configures a dedicated GitHub App with Device Flow and only `Contents: read`, approves the exact release, and completes physical-device tests, the app can use GitHub's authenticated release-assets API. Do not upload a proprietary APK unless the owner explicitly authorizes that specific transfer. Never place APKs on Pages or public Releases.
+After the owner configures a dedicated GitHub App with Device Flow and only `Contents: read`, approves the exact release, and completes physical-device tests, the app can use GitHub's authenticated release-assets API. Do not upload a proprietary APK unless the owner explicitly authorizes that specific transfer. Never place APKs on Pages or public Releases.
 
 The corrected updater source verifies signed metadata, package/version/certificate/API/ABI policy, APK length and digest, then delegates installation to Android. RC 2 still embeds the prior public-source endpoint and cannot use private APK delivery. The private-delivery retarget is local source only, unbuilt and untested; runtime behavior is unverified.
 
@@ -26,4 +26,4 @@ The corrected updater source verifies signed metadata, package/version/certifica
 - Signing-certificate SHA-256: `812667ABD96451D0D4C635706F290F08163242E298C34AF8BD30F1E7B0152780`.
 - Official ReVanced GmsCore may be required where Google Play Services is unavailable; login is untested.
 
-`release.json` is machine-readable public metadata. It explicitly denies public distribution and keeps the private repository unprovisioned until owner setup is complete.
+`release.json` is machine-readable public metadata. It explicitly denies public distribution, confirms the private delivery repository exists, and reports no release asset or download URL.

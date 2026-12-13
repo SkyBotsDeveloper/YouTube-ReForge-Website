@@ -152,9 +152,9 @@ def validate(root: Path = ROOT) -> list[str]:
     if item.get("downloadUrl") is not None or item.get("publicDistributionAuthorized") is not False:
         errors.append("Website must not expose a download without explicit public authorization.")
     if (item.get("privateDeliveryRepository") != "SkyBotsDeveloper/YouTube-ReForge-Private-Releases"
-            or item.get("privateDeliveryRepositoryProvisioned") is not False
+            or item.get("privateDeliveryRepositoryProvisioned") is not True
             or "privateReleaseUrl" in item):
-        errors.append("Private delivery must remain a named, unprovisioned repository with no guessed link.")
+        errors.append("Private delivery must be the verified private repository with no public or guessed release link.")
     if any("YouTube-ReForge/releases" in link for link in parser.links):
         errors.append("Public source Releases must not be presented as private APK delivery.")
     if item.get("downloadAvailable") is not False:
