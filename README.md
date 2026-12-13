@@ -10,7 +10,7 @@ The deployed site is public. It contains the candidate's checksum and signing-ce
 
 ## Release and owner-authenticated downloads
 
-RC 1 is a local, real-device-untested candidate. It has not been published as a private Release, and its metadata explicitly says `downloadAvailable: false`. The public website link only opens GitHub's private Releases page. GitHub performs sign-in and repository authorization in its own browser flow; the site never handles GitHub credentials or stores tokens.
+RC 2 is the latest signed local candidate. It has not been published as a private Release, and its metadata explicitly says `downloadAvailable: false`. The public website link only opens GitHub's private Releases page. GitHub performs sign-in and repository authorization in its own browser flow; the site never handles GitHub credentials or stores tokens.
 
 After physical-device testing, owner approval, and confirmation of the permitted distribution scope, create a draft private release in the private project repository and upload the single final APK there. Example command, to use only after those gates are met:
 
@@ -26,12 +26,12 @@ Attach the verified provenance/checksum sidecars as appropriate. Do not copy the
 ## Candidate reference
 
 - YouTube base: `20.40.45`; ReVanced Patches: `6.1.0`.
-- Applied patches: `64`; intentionally excluded patches: `23`.
+- Applied patches: `65`; intentionally excluded security-sensitive patches remain disabled per the private feature matrix.
 - Package: `app.youtube.reforge`; declared minimum: Android 9 / API 28; runtime support is not yet verified on devices.
 - ABIs: `arm64-v8a`, `armeabi-v7a`, `x86`, and `x86_64`.
-- APK SHA-256: `c960a84428392e2e0c4935f1fd9b3f3b0cb5b6c5efde6a11630f5290a20d4cd6`.
+- APK SHA-256: `6bca287c6d862c103b786bde50726fe707b4ada715ac380ea4b104bd32da1678`.
 - Signing-certificate SHA-256: `812667ABD96451D0D4C635706F290F08163242E298C34AF8BD30F1E7B0152780`.
 - Google account compatibility uses the official ReVanced GmsCore where required; login is untested.
-- Automatic updates are not integrated into the APK.
+- RC 2 embeds the ReForge updater, but the GitHub App public client ID is not configured and the flow has not been tested on a device.
 
-See `release.json` for machine-readable metadata. It describes RC 1 as a private local candidate and does not authorize distribution.
+See `release.json` for machine-readable metadata. It describes RC 2 as a private local candidate and does not authorize distribution. RC 1 remains preserved in the release history.
