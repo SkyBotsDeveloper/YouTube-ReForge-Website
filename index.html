@@ -141,10 +141,10 @@
         </div>
         <div class="download-state" role="status">
           <span class="lock-glyph" aria-hidden="true">⌑</span>
-          <div><strong>No APK download is available</strong><span>RC 3 is a partially tested local candidate. Its private-delivery updater is embedded and configured, but live authentication, asset retrieval, and update installation remain unverified.</span></div>
+          <div><strong>No APK download is available</strong><span>RC 3 is a partially tested local candidate. Its private-delivery updater is embedded and configured. A read-only Device Flow access check passed; private APK retrieval, signed update verification, and installation remain unverified.</span></div>
           <span class="state-pill">CANDIDATE</span>
         </div>
-        <p class="owner-access-note">The GitHub App is registered and its client ID is configured in RC 3. Device Flow authorization and private-repository access have not been tested live.</p>
+        <p class="owner-access-note">The GitHub App is registered and its client ID is configured in RC 3. Owner-approved GitHub App Device Flow successfully accessed private repository metadata and its README in a read-only test. No APK was retrieved; signed update verification and installation remain unverified.</p>
         <p class="owner-access-note">The private delivery channel contains no release assets. Distribution is not authorized, and no APK is hosted on this public site.</p>
         <p class="owner-access-note">On the tested device, the RYD dislike count was absent although the owner’s separate API check returned valid data for the sample. Whether the app fetch/hook or the current YouTube layout is responsible remains unresolved.</p>
       </div>
@@ -175,7 +175,7 @@
         <article class="install-card">
           <span class="feature-index">04 / ACCOUNT COMPATIBILITY</span>
           <h3>Use official GmsCore when needed</h3>
-          <p>The GmsCore support patch is included. Install official <a href="https://github.com/ReVanced/GmsCore" target="_blank" rel="noopener noreferrer">ReVanced GmsCore</a> separately if your device needs it for account compatibility. Login has not been tested on a real device.</p>
+          <p>The GmsCore support patch is included. Install official <a href="https://github.com/ReVanced/GmsCore" target="_blank" rel="noopener noreferrer">ReVanced GmsCore</a> separately if your device needs it for account compatibility. Google account sign-in passed on one Samsung Galaxy A55 with official ReVanced GmsCore; broader device and account compatibility remain unverified.</p>
         </article>
       </div>
       <p class="install-note">Do not send account credentials, tokens, Android IDs, or raw sign-in logs to the project. Use the short <a href="https://github.com/SkyBotsDeveloper/YouTube-ReForge/blob/main/DEVICE_TEST_PLAN.md" target="_blank" rel="noopener noreferrer">device smoke checklist</a> after an approved build becomes available.</p>
@@ -220,7 +220,7 @@
             <li>ReForge does not request or store Google passwords.</li>
             <li>GmsCore is an official, separate compatibility component.</li>
             <li>No analytics or third-party web fonts are loaded by this site.</li>
-            <li>RC 3 embeds the private-delivery updater and public GitHub App client ID. Live Device Flow, private asset retrieval, and update installation remain unverified. Baseline playback passed on one phone.</li>
+            <li>RC 3 embeds the private-delivery updater and public GitHub App client ID. Owner-approved Device Flow and read-only private metadata/README access were verified. APK asset retrieval and update installation remain unverified. Baseline playback passed on one phone.</li>
           </ul>
           <a class="text-link" href="https://gitlab.com/revanced/revanced-patches" target="_blank" rel="noopener noreferrer">ReVanced Patches upstream <span aria-hidden="true">↗</span></a>
           <a class="text-link" href="https://github.com/ReVanced/GmsCore" target="_blank" rel="noopener noreferrer">Official ReVanced GmsCore <span aria-hidden="true">↗</span></a>
@@ -230,7 +230,7 @@
 
     <section class="support-band shell" aria-labelledby="support-title">
       <div><p class="eyebrow">Need to check something?</p><h2 id="support-title">Start with the facts.</h2></div>
-      <p>Runtime testing is pending. If you help test a candidate, share only a redacted crash summary and basic device/Android details. Never send account credentials or raw Google sign-in logs.</p>
+      <p>Further runtime checks remain: Return YouTube Dislike counts, settings persistence, and updater operation are unverified. If you help test a candidate, share only a redacted crash summary and basic device/Android details. Never send account credentials or raw Google sign-in logs.</p>
       <a class="button button-outline" href="https://github.com/SkyBotsDeveloper/YouTube-ReForge" target="_blank" rel="noopener noreferrer">Public source repository <span aria-hidden="true">↗</span></a>
     </section>
   </main>

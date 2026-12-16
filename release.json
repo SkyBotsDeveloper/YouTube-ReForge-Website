@@ -58,7 +58,7 @@
     "updaterDeviceTested": false,
     "updaterEmbeddedEndpoint": "private-delivery-repository",
     "updaterPrivateDeliveryRetargetBuilt": true,
-    "updaterStatus": "private-delivery updater is integrated and configured in RC 3; live Device Flow, private asset retrieval, update installation, and updater device behavior remain unverified",
+    "updaterStatus": "private-delivery updater is integrated and configured in RC 3; owner-approved GitHub App Device Flow and read-only private repository metadata/README access passed with a harmless test; private APK retrieval, live signed-update verification, installation, and updater device behavior remain unverified.",
     "releaseHistory": [
       {
         "tag": "RC 3",
